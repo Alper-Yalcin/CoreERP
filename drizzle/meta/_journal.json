@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1787863230404,
+      "tag": "0000_white_captain_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1787863640044,
+      "tag": "0001_calm_the_stranger",
+      "breakpoints": true
+    }
+  ]
+}
