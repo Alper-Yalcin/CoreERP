@@ -56,7 +56,9 @@ const exactErrors: Record<string, string> = {
   "Unable to load workspace.": "Çalışma alanı yüklenemedi.", "Operation failed.": "İşlem başarısız oldu.",
   "You are not a member of this CoreERP workspace.": "Bu CoreERP çalışma alanının üyesi değilsiniz.",
   "Document sequence is unavailable.": "Belge numara sırası kullanılamıyor.", "Unable to load CoreERP.": "CoreERP yüklenemedi.",
-  "Product name and SKU are required.": "Ürün adı ve SKU zorunludur.", "Enter valid cost and sale prices.": "Geçerli maliyet ve satış fiyatları girin.",
+  "Product name and SKU are required.": "Ürün adı ve SKU zorunludur.", "Enter valid non-negative cost and sale prices.": "Geçerli ve negatif olmayan maliyet ile satış fiyatları girin.",
+  "Tax rate must be a whole number between 0 and 100.": "Vergi oranı 0 ile 100 arasında bir tam sayı olmalıdır.", "Reorder level must be a non-negative whole number.": "Yeniden sipariş seviyesi negatif olmayan bir tam sayı olmalıdır.",
+  "Credit limit must be a non-negative amount.": "Kredi limiti negatif olmayan bir tutar olmalıdır.", "Select a valid warehouse.": "Geçerli bir depo seçin.",
   "Select a valid product.": "Geçerli bir ürün seçin.", "Select a valid customer.": "Geçerli bir müşteri seçin.",
   "Select a valid supplier and product.": "Geçerli bir tedarikçi ve ürün seçin.",
   "Adjustment quantity must be a non-zero whole number.": "Düzeltme miktarı sıfırdan farklı bir tam sayı olmalıdır.",
@@ -72,7 +74,9 @@ const exactErrors: Record<string, string> = {
   "Invoice not found.": "Fatura bulunamadı.",
   "Quantity must be a positive integer.": "Miktar pozitif bir tam sayı olmalıdır.", "Unit price is invalid.": "Birim fiyat geçersiz.",
   "Quantity must be greater than zero.": "Miktar sıfırdan büyük olmalıdır.", "Receipt quantity must be positive.": "Teslim alma miktarı pozitif olmalıdır.",
-  "Return quantity must be positive.": "İade miktarı pozitif olmalıdır.",
+  "Return quantity must be positive.": "İade miktarı pozitif olmalıdır.", "Return quantity must be a positive integer.": "İade miktarı pozitif bir tam sayı olmalıdır.",
+  "Discount must be between 0 and 100.": "İndirim 0 ile 100 arasında olmalıdır.", "Tax rate must be between 0 and 100.": "Vergi oranı 0 ile 100 arasında olmalıdır.",
+  "Line total is too large.": "Satır toplamı çok büyük.",
   "This operation has already been completed. Refresh the record to see its current status.": "Bu işlem zaten tamamlandı. Güncel durumu görmek için kaydı yenileyin.",
 };
 

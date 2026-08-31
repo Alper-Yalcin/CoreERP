@@ -1,13 +1,14 @@
 "use client";
 import { FormEvent, useMemo, useState } from "react";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { money } from "../lib/format";
 import { useI18n } from "../lib/i18n";
 import type { ERPData, FormKind, Row } from "../types/erp";
 import { Modal } from "./ERPUI";
 
-const today=()=>new Date().toISOString().slice(0,10);
-const later=(days:number)=>{const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)};
+const localDate=(days=0)=>{const d=new Date();d.setDate(d.getDate()+days);const year=d.getFullYear();const month=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${year}-${month}-${day}`};
+const today=()=>localDate();
+const later=(days:number)=>localDate(days);
 
 export function ActionModal({kind,data,context,busy,onClose,onSubmit}:{kind:FormKind;data:ERPData;context?:Row|null;busy:boolean;onClose:()=>void;onSubmit:(payload:Record<string,unknown>)=>void}){
   const {text,label,dataText}=useI18n();
@@ -37,4 +38,4 @@ export function ActionModal({kind,data,context,busy,onClose,onSubmit}:{kind:Form
 }
 
 function Field({label,children,wide=false}:{label:string;children:React.ReactNode;wide?:boolean}){return <label className={`form-field ${wide?"wide":""}`}><span>{label}</span>{children}</label>}
-function OrderItem({data,productId,setProductId,product,purchase=false}:{data:ERPData;productId:string;setProductId:(v:string)=>void;product?:Row;purchase?:boolean}){const{text,label}=useI18n();return <div className="order-items"><div className="order-items-head"><div><h3>{text("Order Items","Sipariş Kalemleri")}</h3><p>{text("Product defaults fill price, unit and tax automatically.","Ürün varsayılanları fiyatı, birimi ve vergiyi otomatik doldurur.")}</p></div><button type="button" className="secondary-btn"><Plus size={13}/>{text("Add Product","Ürün Ekle")}</button></div><div className="order-line"><Field label={text("Product","Ürün")}><select name="productId" value={productId} onChange={e=>setProductId(e.target.value)}>{data.products.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></Field><Field label={text("Quantity","Miktar")}><input name="quantity" type="number" min="1" defaultValue="1" required/></Field><Field label={text("Unit","Birim")}><input value={label(product?.unit??"pcs")} readOnly/></Field><Field label={purchase?text("Unit Cost","Birim Maliyet"):text("Unit Price","Birim Fiyat")}><input value={money(purchase?product?.cost_cents:product?.sale_cents)} readOnly/></Field><Field label={text("Tax","Vergi")}><input value={`%${product?.tax_rate??20}`} readOnly/></Field>{!purchase&&<Field label={text("Discount %","İndirim %")}><input name="discount" type="number" min="0" max="100" defaultValue="0"/></Field>}<button type="button" className="line-delete" aria-label={text("Remove line","Kalemi kaldır")}><Trash2 size={14}/></button></div></div>}
+function OrderItem({data,productId,setProductId,product,purchase=false}:{data:ERPData;productId:string;setProductId:(v:string)=>void;product?:Row;purchase?:boolean}){const{text,label}=useI18n();return <div className="order-items"><div className="order-items-head"><div><h3>{text("Order Item","Sipariş Kalemi")}</h3><p>{text("Product defaults fill price, unit and tax automatically.","Ürün varsayılanları fiyatı, birimi ve vergiyi otomatik doldurur.")}</p></div></div><div className="order-line"><Field label={text("Product","Ürün")}><select name="productId" value={productId} onChange={e=>setProductId(e.target.value)}>{data.products.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></Field><Field label={text("Quantity","Miktar")}><input name="quantity" type="number" min="1" step="1" defaultValue="1" required/></Field><Field label={text("Unit","Birim")}><input value={label(product?.unit??"pcs")} readOnly/></Field><Field label={purchase?text("Unit Cost","Birim Maliyet"):text("Unit Price","Birim Fiyat")}><input value={money(purchase?product?.cost_cents:product?.sale_cents)} readOnly/></Field><Field label={text("Tax","Vergi")}><input value={`%${product?.tax_rate??20}`} readOnly/></Field>{!purchase&&<Field label={text("Discount %","İndirim %")}><input name="discount" type="number" min="0" max="100" defaultValue="0"/></Field>}</div></div>}
